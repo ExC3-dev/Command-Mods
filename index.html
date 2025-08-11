@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Command Mods</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+    <link rel="icon" href="Icon.png" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head>
+  <body>
+    <div id="title">
+      <img src="CommandBlock.png" alt="Command Block Icon">
+      <h1>Command Block Mod Creator</h1>
+      <p>
+        Ever since I used my first command mod,
+        I loved them. The first one I used made spectral arrows summon TNT.
+        Recently I've seen a resurgence of these "command block mods," and
+        the best part? They're completely vanilla. So I made a way to automate them.
+        Presenting: the Command Block Mod Creator!
+      </p>
+      
+    
+    </div>
+    
+    <div id="ModplaceDiv">
+      
+      <h2>Modplace</h2>
+      
+      <p>
+        If you arent the most fluent at commands
+        or dont know to much about the you could use the Modplace!
+        A spot to get command block mods made by other people!
+        And if you can write command mods you can deploy your own to it too!
+        
+      </p>
+      
+      <a href="https://projects.exc3.dev/Commands/Modplace">Modplace</a>
+    </div>
+
+    <div id="inputs">
+      <h4>Case Color</h4>
+      <select id="color">
+        <option>Red</option>
+        <option>Purple</option>
+        <option>Blue</option>
+        <option>Green</option>
+        <option>Yellow</option>
+        <option>Orange</option>
+        <option>Pink</option>
+        <option>Black</option>
+        <option>White</option>
+      </select>
+
+      <div id="commandamoutdiv">
+        <h4>Command Block Amount</h4>
+        <input type="number" id="commandcount" min="1" value="1">
+      </div>
+
+      <div id="commandsdiv">
+        <h4>Commands</h4>
+        <div class="command-row">
+          <input type="text" placeholder="Command 1">
+          <label>
+            <input type="checkbox">
+            <small>Is Repeating</small>
+          </label>
+        </div>
+      </div>
+
+      <button id="generate">Generate</button>
+    </div>
+
+    <h1>Output</h1>
+    
+    <div id="outputdiv">
+      <textarea id="output" placeholder="Generated command block summon command..."></textarea>
+      <button id="copy">Copy</button>
+    </div>
+    
+      
+    
+  </body>
+</html>

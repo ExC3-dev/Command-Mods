@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Modplace</title>
+        <style>
+            
+            body {
+                text-align: center;
+                align-content: center;
+                font-family: sans-serif;
+                max-width: 700px;
+                margin: 20px;
+                background-color: #212121;
+                font-family: "Courier New";
+                color: white;
+            }
+
+            textarea,
+            input {
+                width: 100%;
+            }
+
+            .post {
+                border: 1px solid #ccc;
+                padding: 10px;
+                margin: 10px 0;
+            }
+            
+            pre {
+                white-space: pre-wrap;
+                word-wrap: break-word;
+                margin: 
+            }
+            
+        </style>
+    </head>
+    <body>
+        <h1>Submit a Command Mod</h1>
+        <form method="POST">
+            <input name="title" placeholder="Title" required /><br /><br />
+            <input name="description" placeholder="Short Description" /><br /><br />
+            <textarea name="content" placeholder="Main Content" rows="5" required></textarea><br /><br />
+            <button name="newpost">Publish</button>
+        </form>
+
+        <hr />
+
+        <h2>Published Command Mods</h2>
+        <?php foreach ($posts as $post): ?>
+        <div class="post">
+            <h3><?= htmlspecialchars($post['title']) ?></h3>
+            <p>
+                <i><?= htmlspecialchars($post['description']) ?></i>
+            </p>
+
+            <pre id="<?php echo 'content_' . $post['id']; ?>">
+            <?= htmlspecialchars($post['content']) ?>
+            </pre>
+
+            <button onclick="copyToClipboard('<?php echo 'content_' . $post['id']; ?>')">📋 Copy</button>
+
+            <p>
+                Likes <?= $post['likes'] ?> | Dislikes <?= $post['dislikes'] ?> | Score: <?= $post['likes'] -
+                $post['dislikes'] ?>
+            </p>
+
+            <a href="?action=like&id=<?= $post['id'] ?>">👍</a> |
+            <a href="?action=dislike&id=<?= $post['id'] ?>">👎</a>
+        </div>
+        <?php endforeach; ?>
+
+        <script>
+            function copyToClipboard(id) {
+                const el = document.getElementById(id);
+                if (el) {
+                    navigator.clipboard
+                        .writeText(el.innerText.trim())
+                        .then(() => alert("Copied!"))
+                        .catch((err) => alert("Copy failed: " + err));
+                }
+            }
+        </script>
+    </body>
+</html>
